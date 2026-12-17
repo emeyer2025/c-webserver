@@ -22,7 +22,7 @@ int main(void)
     if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) == -1)
     {
         perror("bind");
-        close(fd); 
+        close(fd);
         return 1;
     }
 
@@ -33,6 +33,18 @@ int main(void)
         return 1;
     }
     printf("Listening on port 8080\n");
-    close(fd);
+
+    int client_fd = accept(fd, NULL, NULL);
+    if (client_fd == -1)
+    {                     
+        perror("Accept"); 
+        close(fd);
+        return 1;
+    }
+
+    char *msg = "Hello from C!\n";
+    write(client_fd, msg, strlen(msg));
+    close(fd);                          
+
     return 0;
 }
