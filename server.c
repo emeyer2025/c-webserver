@@ -39,9 +39,20 @@ int main(void)
         int client_fd = accept(fd, NULL, NULL);
         if (client_fd == -1)
         {
+            
             perror("accept");
             continue;
         }
+        char buf[2048];
+            ssize_t n = read(client_fd, buf, sizeof(buf) - 1);
+            if (n == -1)
+            {
+                perror("read");
+                close(client_fd);
+                continue;
+            }
+            buf[n] = '\0'; 
+            printf("%s\n", buf);
 
         const char *msg = "<h1>Hello from C!</h1>";
         const char *resp =
