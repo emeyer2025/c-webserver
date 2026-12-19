@@ -12,9 +12,9 @@ int main(void)
         perror("socket");
         return 1;
     }
+
     struct sockaddr_in addr;
     memset(&addr, 0, sizeof(addr));
-
     addr.sin_family = AF_INET;
     addr.sin_port = htons(8080);
     addr.sin_addr.s_addr = INADDR_ANY;
@@ -34,22 +34,25 @@ int main(void)
     }
     printf("Listening on port 8080\n");
 
-    int client_fd = accept(fd, NULL, NULL);
-    if (client_fd == -1)
+    while (1)
     {
-        perror("Accept");
-        close(fd);
-        return 1;
+        int client_fd = accept(fd, NULL, NULL);
+        if (client_fd == -1)
+        {
+            perror("accept");
+            continue;
+        }
+
+        const char *msg = "<h1>Hello from C!</h1>";
+        const char *resp =
+            "HTTP/1.0 200 OK\r\n"
+            "Content-Type: text/html\r\n"
+            "\r\n";
+        write(client_fd, resp, strlen(resp));
+        write(client_fd, msg, strlen(msg));
+        close(client_fd);
     }
 
-    char *msg = "Hello from C!\n";
-    const char *resp =
-        "HTTP/1.0 200 OK\r\n"
-        "Content-Type: text/html\r\n"
-        "\r\n";
-    write(client_fd, resp, strlen(resp));
-    write(client_fd, msg, strlen(msg));
     close(fd);
-
     return 0;
 }
