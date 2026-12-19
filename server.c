@@ -60,6 +60,13 @@ int main(void)
             continue;
         }
         printf("Path requested: %s\n", path);
+        if (strcmp(path, "/") == 0)
+        {
+            strcpy(path, "/index.html");
+        }
+        char filepath[512];
+        snprintf(filepath, sizeof(filepath), "public%s", path);
+        printf("Opening: %s\n", filepath);
         const char *msg = "<h1>Hello from C!</h1>";
         const char *resp =
             "HTTP/1.0 200 OK\r\n"
