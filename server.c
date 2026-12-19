@@ -36,15 +36,20 @@ int main(void)
 
     int client_fd = accept(fd, NULL, NULL);
     if (client_fd == -1)
-    {                     
-        perror("Accept"); 
+    {
+        perror("Accept");
         close(fd);
         return 1;
     }
 
     char *msg = "Hello from C!\n";
+    const char *resp =
+        "HTTP/1.0 200 OK\r\n"
+        "Content-Type: text/html\r\n"
+        "\r\n";
+    write(client_fd, resp, strlen(resp));
     write(client_fd, msg, strlen(msg));
-    close(fd);                          
+    close(fd);
 
     return 0;
 }
